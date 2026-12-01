@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Para ti ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0a0a1a 0%, #1a0a2e 50%, #0a0a1a 100%);
+      color: #fff;
+      overflow: hidden;
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+      font-family: 'Caveat', cursive;
+      user-select: none;
+      touch-action: none;
+    }
+
+    #stars {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .corner-light {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.5;
+      z-index: 2;
+      pointer-events: none;
+      animation: pulseCorner 5s ease-in-out infinite alternate;
+    }
+    .corner-light.pink {
+      top: -100px;
+      left: -100px;
+      background: radial-gradient(circle, #ff69b4 0%, transparent 70%);
+    }
+    .corner-light.purple {
+      bottom: -100px;
+      right: -100px;
+      background: radial-gradient(circle, #bc13fe 0%, transparent 70%);
+    }
+
+    @keyframes pulseCorner {
+      0% { opacity: 0.4; transform: scale(1); }
+      100% { opacity: 0.7; transform: scale(1.2); }
+    }
+
+    .neon-border {
+      position: absolute;
+      inset: 10px;
+      border: 2px solid transparent;
+      z-index: 3;
+      pointer-events: none;
+      border-radius: 20px;
+      animation: neonGlow 4s ease-in-out infinite alternate;
+    }
+    @keyframes neonGlow {
+      0% {
+        box-shadow: 0 0 20px #ff00ff, 0 0 40px #ff00ff;
+        border-color: #ff69b4;
+      }
+      100% {
+        box-shadow: 0 0 30px #00f2ff, 0 0 60px #00f2ff;
+        border-color: #bc13fe;
+      }
+    }
+
+    .title {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Permanent Marker', cursive;
+      font-size: clamp(2rem, 8vw, 3.5rem);
+      color: #fff;
+      text-align: center;
+      z-index: 10;
+      pointer-events: none;
+      text-shadow:
+        0 0 15px #ff69b4,
+        0 0 30px #ff69b4,
+        0 0 45px #ff1493,
+        0 0 60px #bc13fe;
+      letter-spacing: 3px;
+      animation: titleGlow 3s ease-in-out infinite alternate;
+      mix-blend-mode: screen;
+    }
+
+    @keyframes titleGlow {
+      0% { text-shadow: 0 0 10px #ff69b4, 0 0 20px #ff69b4, 0 0 30px #ff1493; }
+      100% { text-shadow: 0 0 20px #ff69b4, 0 0 40px #ff69b4, 0 0 60px #ff1493, 0 0 80px #bc13fe; }
+    }
+    #heartCanvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 5;
+      cursor: pointer;
+      touch-action: none;
+      display: block;
+    }
+
+    .click-hint {
+      position: absolute;
+      left: 50%;
+      top: 55%;
+      transform: translateX(-50%);
+      font-family: 'Permanent Marker', cursive;
+      font-size: clamp(1.2rem, 5vw, 1.8rem);
+      color: #fff;
+      z-index: 12;
+      pointer-events: none;
+      text-shadow: 0 0 15px #ff69b4, 0 0 30px #ff69b4;
+      animation: hintFloat 3s ease-in-out infinite;
+      display: none;
+      white-space: nowrap;
+    }
+
+    @keyframes hintFloat {
+      0%, 100% { transform: translateX(-50%) translateY(0); opacity: 1; }
+      50% { transform: translateX(-50%) translateY(-15px); opacity: 0.7; }
+    }
+
+    .mouse-hand {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      font-size: clamp(2rem, 8vw, 3rem);
+      z-index: 11;
+      pointer-events: none;
+      animation: handClick 2.5s ease-in-out infinite;
+      filter: drop-shadow(0 0 10px #ff69b4);
+      display: none;
+    }
+
+    @keyframes handClick {
+      0% { transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+      30% { transform: translate(-50%, -50%) scale(1.3) rotate(-15deg); }
+      50% { transform: translate(-50%, -50%) scale(1.5) rotate(-10deg) translateY(10px); }
+      70% { transform: translate(-50%, -50%) scale(1.2) rotate(5deg); }
+      100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+    }
+
+    .phrase {
+      position: absolute;
+      font-family: 'Caveat', cursive;
+      font-weight: 700;
+      pointer-events: none;
+      z-index: 8;
+      white-space: nowrap;
+      will-change: transform, opacity;
+      text-shadow: 0 0 10px rgba(0,0,0,0.8);
+    }
+
+    /* Nombre Jael */
+    .name-overlay {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Permanent Marker', cursive;
+      font-size: clamp(2rem, 10vw, 5rem);
+      color: #fff;
+      z-index: 15;
+      pointer-events: none;
+      white-space: nowrap;
+      text-shadow:
+        0 0 15px #ff69b4,
+        0 0 30px #ff69b4,
+        0 0 45px #ff1493,
+        0 0 60px #bc13fe,
+        0 0 80px #ff69b4;
+      animation: nameFloat 4s ease-in-out infinite, nameGlow 3s ease-in-out alternate infinite;
+      mix-blend-mode: screen;
+      filter: drop-shadow(0 0 10px rgba(255, 105, 180, 0.8));
+      opacity: 0;
+      transition: opacity 1.5s ease;
+    }
+
+    .name-overlay.visible {
+      opacity: 1;
+    }
+
+    @keyframes nameFloat {
+      0%, 100% { transform: translate(-50%, -50%) translateY(0); }
+      50% { transform: translate(-50%, -50%) translateY(-20px); }
+    }
+
+    @keyframes nameGlow {
+      0% {
+        text-shadow: 0 0 15px #ff69b4, 0 0 30px #ff69b4, 0 0 45px #ff1493, 0 0 60px #bc13fe, 0 0 80px #ff69b4;
+      }
+      100% {
+        text-shadow: 0 0 25px #ff69b4, 0 0 50px #ff69b4, 0 0 75px #ff1493, 0 0 100px #bc13fe, 0 0 120px #ff69b4;
+      }
+    }
+
+    #messageModal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 90vw;
+      max-width: 450px;
+      max-height: 80vh;
+      z-index: 100;
+      pointer-events: auto;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+      display: none;
+      overflow-y: auto;
+    }
+
+    #messageModal.visible {
+      opacity: 1;
+      visibility: visible;
+      display: block;
+    }
+
+    .modal-card {
+      background: linear-gradient(135deg, #2a0a3a 0%, #4a0a4a 100%);
+      border: 3px solid #ff69b4;
+      border-radius: 30px;
+      padding: 30px 20px;
+      text-align: center;
+      box-shadow:
+        0 0 50px rgba(188, 19, 254, 0.6),
+        0 0 100px rgba(255, 105, 180, 0.5);
+      position: relative;
+      overflow: hidden;
+      animation: modalPop 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    .modal-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: conic-gradient(from 0deg, transparent, #ff69b4, transparent, #bc13fe, transparent);
+      animation: rotate 8s linear infinite;
+      z-index: -1;
+    }
+
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes modalPop {
+      0% { transform: translate(-50%, -50%) scale(0.5) rotate(-10deg); opacity: 0; }
+      70% { transform: translate(-50%, -50%) scale(1.1) rotate(3deg); }
+      100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .modal-title {
+      font-family: 'Permanent Marker', cursive;
+      font-size: clamp(1.2rem, 6vw, 1.8rem);
+      color: #fff;
+      margin-bottom: 20px;
+      text-shadow: 0 0 15px #ff69b4;
+    }
+
+    .modal-text {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(1rem, 4vw, 1.3rem);
+      line-height: 1.8;
+      color: #e8e8e8;
+      margin-bottom: 25px;
+      text-shadow: 0 0 10px rgba(0,0,0,0.7);
+    }
+
+    .close-btn {
+      font-family: 'Caveat', cursive;
+      font-size: clamp(1rem, 4vw, 1.2rem);
+      background: linear-gradient(135deg, #ff69b4, #bc13fe);
+      color: #fff;
+      border: none;
+      border-radius: 15px;
+      padding: 12px 35px;
+      cursor: pointer;
+      box-shadow: 0 0 25px #ff69b4;
+      transition: all 0.2s ease;
+      font-weight: 700;
+    }
+
+    .close-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 40px #ff69b4, 0 0 70px #ff1493;
+    }
+
+    .close-btn:active {
+      transform: scale(0.95);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Imágenes en órbita */
+    .love-image {
+      position: absolute;
+      z-index: 100;
+      pointer-events: none;
+      user-select: none;
+      will-change: transform, left, top;
+      filter: drop-shadow(0 0 15px rgba(255, 105, 180, 0.8));
+      border-radius: 10px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+    }
+
+    /* Versos en órbita */
+    .verse {
+      position: absolute;
+      font-family: 'Caveat', cursive;
+      font-weight: 700;
+      font-size: clamp(1rem, 4vw, 1.5rem);
+      color: #fff;
+      z-index: 110;
+      pointer-events: none;
+      white-space: nowrap;
+      text-shadow: 0 0 15px #ff69b4, 0 0 30px #ff1493;
+      will-change: transform, opacity;
+    }
+
+    /* Contenedor principal */
+    #stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      transform-origin: center center;
+      will-change: transform;
+      overflow: hidden;
+    }
+
+    /* ============================
+       RESPONSIVE - CELULARES
+       ============================ */
+    @media (max-width: 768px) {
+      body {
+        font-family: 'Caveat', cursive;
+      }
+
+      .title {
+        top: 15px;
+        font-size: clamp(1.5rem, 10vw, 2.5rem);
+      }
+
+      .click-hint {
+        top: 60%;
+        font-size: clamp(1rem, 5vw, 1.4rem);
+      }
+
+      .mouse-hand {
+        font-size: clamp(1.5rem, 6vw, 2rem);
+        top: 45%;
+      }
+
+      .name-overlay {
+        font-size: clamp(1.5rem, 12vw, 3rem);
+        top: 45%;
+      }
+
+      .love-image {
+        width: clamp(40px, 10vw, 80px) !important;
+        height: auto !important;
+      }
+
+      .verse {
+        font-size: clamp(0.9rem, 4vw, 1.2rem);
+      }
+
+      .modal-card {
+        padding: 20px 15px;
+        border-radius: 20px;
+      }
+
+      .modal-title {
+        font-size: clamp(1rem, 5vw, 1.4rem);
+        margin-bottom: 15px;
+      }
+
+      .modal-text {
+        font-size: clamp(0.9rem, 4vw, 1.1rem);
+        margin-bottom: 20px;
+      }
+
+      .close-btn {
+        padding: 10px 25px;
+        font-size: clamp(0.9rem, 4vw, 1rem);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .title {
+        font-size: clamp(1.2rem, 12vw, 2rem);
+        top: 10px;
+      }
+
+      .click-hint {
+        top: 65%;
+        font-size: clamp(0.9rem, 5vw, 1.2rem);
+      }
+
+      .mouse-hand {
+        top: 40%;
+        font-size: clamp(1.2rem, 6vw, 1.8rem);
+      }
+
+      .name-overlay {
+        font-size: clamp(1.2rem, 14vw, 2.5rem);
+        top: 40%;
+      }
+
+      .verse {
+        font-size: clamp(0.8rem, 4vw, 1rem);
+        white-space: normal;
+        text-align: center;
+      }
+
+      .love-image {
+        width: clamp(35px, 8vw, 60px) !important;
+        height: auto !important;
+      }
+    }
+
+    @media (max-width: 768px) {
+      #stage {
+        touch-action: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <!-- Fondo estrellas -->
+  <canvas id="stars" class="bg-canvas"></canvas>
+
+  <!-- Manchas de luz borrosas en esquinas -->
+  <div class="corner-light pink"></div>
+  <div class="corner-light purple"></div>
+
+  <!-- Borde neón -->
+  <div class="neon-border"></div>
+
+  <!-- Título -->
+  <h1 class="title">Para ti ❤️</h1>
+
+  <!-- Manito y texto de inicio -->
+  <div class="mouse-hand">👆</div>
+  <div class="click-hint" id="clickHint">Toca el corazón</div>
+
+  <!-- Lienzo del corazón de partículas -->
+  <canvas id="heartCanvas"></canvas>
+
+  <!-- Nombre en el centro del corazón -->
+  <div id="nameJael" class="name-overlay">Jael</div>
+
+  <!-- Contenedor de frases volantes -->
+  <div id="phrases"></div>
+
+  <!-- Contenedor de muñequitos -->
+  <div id="characters"></div>
+
+
+
+  <!-- Cuadrito del mensaje -->
+  <div id="messageModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="modal-title">✨ Mi mensaje para ti ✨</div>
+      <div class="modal-text">
+        Desde que llegaste a mi vida todo cambió. Cada latido mío te pertenece, porque tú eres mi universo entero, mi razón de ser, mi paz y mi locura. En un mundo de miles de millones de personas, tú eres la única que brilla con tanta luz. Te amo más allá del infinito.
+      </div>
+      <button class="close-btn" id="closeModal">Cerrar y volver</button>
+    </div>
+  </div>
+
+  </div>
+
+  <!-- Música de fondo -->
+  <audio id="musicaFondo" src="te-robare.mp3" loop></audio>
+
+<script>
+/* ============================
+   ESTRELLAS DEL FONDO
+   ============================ */
+const starCanvas = document.getElementById('stars');
+const sCtx = starCanvas.getContext('2d');
+let stars = [];
+
+function resizeStarCanvas() {
+  starCanvas.width = window.innerWidth;
+  starCanvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resizeStarCanvas);
+resizeStarCanvas();
+
+function createStars() {
+  stars = [];
+  const count = window.innerWidth < 768 ? 150 : 260;
+  for (let i = 0; i < count; i++) {
+    stars.push({
+      x: Math.random() * starCanvas.width,
+      y: Math.random() * starCanvas.height,
+      r: Math.random() * 1.4 + 0.4,
+      alpha: Math.random(),
+      delta: Math.random() * 0.02 + 0.005
+    });
+  }
+}
+createStars();
+
+function drawStars() {
+  sCtx.clearRect(0, 0, starCanvas.width, starCanvas.height);
+  sCtx.fillStyle = '#fff';
+  for (const s of stars) {
+    s.alpha += s.delta;
+    if (s.alpha <= 0 || s.alpha >= 1) s.delta *= -1;
+    sCtx.globalAlpha = s.alpha;
+    sCtx.beginPath();
+    sCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    sCtx.fill();
+  }
+  sCtx.globalAlpha = 1;
+  requestAnimationFrame(drawStars);
+}
+drawStars();
+
+/* ============================
+   CORAZÓN DE PARTÍCULAS
+   ============================ */
+const canvas = document.getElementById('heartCanvas');
+const ctx = canvas.getContext('2d');
+let width, height, centerX, centerY;
+
+const particles = [];
+const particleCount = 1800;
+let isExploded = false;
+let pulseTime = 0;
+let clickHandled = false;
+let modalShown = false;
+let heartScale = 1;
+let heartRotation = 0;
+let isDragging = false;
+let lastMouseX = 0;
+const stage = document.getElementById('stage');
+
+// Factor de escala para radios de órbita según el tamaño de pantalla
+const isMobile = window.innerWidth <= 768;
+const orbitScale = isMobile ? 0.5 : 1;
+
+function getOrbitRadius(min, max) {
+  return (min + Math.random() * (max - min)) * orbitScale;
+}
+
+function updateStageTransform() {
+  stage.style.transform = `scale(${heartScale}) rotate(${heartRotation}rad)`;
+}
+
+function resize() {
+  width = window.innerWidth;
+  height = window.innerHeight;
+  canvas.width = width;
+  canvas.height = height;
+  centerX = width / 2;
+  centerY = height / 2;
+}
+window.addEventListener('resize', resize);
+resize();
+
+/* Controles de zoom y rotación del corazón (funcionan en toda la ventana) */
+window.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  const delta = e.deltaY > 0 ? -0.1 : 0.1;
+  heartScale = Math.max(0.3, Math.min(3, heartScale + delta));
+}, { passive: false });
+
+window.addEventListener('mousedown', (e) => {
+  isDragging = true;
+  lastMouseX = e.clientX;
+});
+
+window.addEventListener('mousemove', (e) => {
+  if (!isDragging) return;
+  const dx = e.clientX - lastMouseX;
+  heartRotation += dx * 0.01;
+  lastMouseX = e.clientX;
+});
+
+window.addEventListener('mouseup', () => {
+  isDragging = false;
+});
+
+/* Controles táctiles para celulares */
+let lastTouchX = 0;
+let lastTouchTime = 0;
+
+window.addEventListener('touchstart', (e) => {
+  const touch = e.touches[0];
+  isDragging = true;
+  lastMouseX = touch.clientX;
+  lastTouchX = touch.clientX;
+
+  // Doble toque para hacer zoom en móvil
+  const now = Date.now();
+  if (now - lastTouchTime < 300 && Math.abs(now - lastTouchTime) > 50) {
+    heartScale = heartScale > 1.3 ? 1 : 1.5;
+  }
+  lastTouchTime = now;
+}, { passive: false });
+
+window.addEventListener('touchmove', (e) => {
+  if (!isDragging) return;
+  const touch = e.touches[0];
+  const dx = touch.clientX - lastMouseX;
+  heartRotation += dx * 0.01;
+  lastMouseX = touch.clientX;
+  e.preventDefault();
+}, { passive: false });
+
+window.addEventListener('touchend', () => {
+  isDragging = false;
+});
+
+function heartPosition(t) {
+  const sinT = Math.sin(t);
+  const cosT = Math.cos(t);
+  const x = 16 * Math.pow(sinT, 3);
+  const y = -(13 * cosT - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+  return { x, y };
+}
+
+function initParticles() {
+  particles.length = 0;
+  for (let i = 0; i < particleCount; i++) {
+    const t = (i / particleCount) * Math.PI * 2;
+    const pos = heartPosition(t);
+    const angle = Math.random() * Math.PI * 2;
+    const dist = 40 + Math.random() * 160;
+    particles.push({
+      tx: pos.x * 14 + centerX,
+      ty: pos.y * 14 + centerY,
+      x: centerX + Math.cos(angle) * dist,
+      y: centerY + Math.sin(angle) * dist,
+      vx: 0,
+      vy: 0,
+      size: Math.random() * 1.6 + 0.6,
+      baseAlpha: 0.6 + Math.random() * 0.4,
+      angle: Math.random() * Math.PI * 2,
+      offset: Math.random() * Math.PI * 2,
+      speed: 0.015 + Math.random() * 0.025
+    });
+  }
+}
+initParticles();
+
+const orbitPoints = [];
+const orbitCount = 45;
+for (let i = 0; i < orbitCount; i++) {
+  orbitPoints.push({
+    angle: (i / orbitCount) * Math.PI * 2,
+    radius: 210 + Math.random() * 30,
+    size: Math.random() * 1.4 + 0.6
+  });
+}
+
+function drawHeart() {
+  ctx.clearRect(0, 0, width, height);
+
+  const pulse = 1 + Math.sin(pulseTime) * 0.06;
+  pulseTime += 0.02;
+
+  for (const p of particles) {
+    let tx = p.tx;
+    let ty = p.ty;
+
+    const breathe = 1 + Math.sin(pulseTime + p.offset) * 0.03;
+    tx = centerX + (p.tx - centerX) * breathe * pulse;
+    ty = centerY + (p.ty - centerY) * breathe * pulse;
+
+    if (isExploded) {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vx *= 0.96;
+      p.vy *= 0.96;
+      const dx = p.tx - p.x;
+      const dy = p.ty - p.y;
+      if (Math.random() < 0.02) {
+        p.vx += dx * 0.0005;
+        p.vy += dy * 0.0005;
+      }
+    } else {
+      p.x += (tx - p.x) * 0.05;
+      p.y += (ty - p.y) * 0.05;
+      p.x += Math.sin(pulseTime * 2 + p.offset) * 0.4;
+      p.y += Math.cos(pulseTime * 1.5 + p.offset) * 0.4;
+    }
+
+    const alpha = p.baseAlpha * (0.8 + Math.sin(pulseTime + p.angle) * 0.2);
+    ctx.fillStyle = '#ff69b4';
+    ctx.globalAlpha = alpha;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  ctx.fillStyle = '#ffffff';
+  ctx.globalAlpha = 0.9;
+  const orbitRotation = Date.now() * 0.0004;
+  for (const o of orbitPoints) {
+    const a = o.angle + orbitRotation;
+    const r = o.radius * pulse;
+    const ox = centerX + Math.cos(a) * r;
+    const oy = centerY + Math.sin(a) * r * 0.55;
+    ctx.beginPath();
+    ctx.arc(ox, oy, o.size, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  ctx.globalAlpha = 1;
+  updateStageTransform();
+  requestAnimationFrame(drawHeart);
+}
+drawHeart();
+
+/* Mostrar el nombre Jael con efecto de entrada */
+const nameEl = document.getElementById('nameJael');
+
+function explodeHeart() {
+  if (isExploded) return;
+  isExploded = true;
+  for (const p of particles) {
+    const angle = Math.random() * Math.PI * 2;
+    const force = 4 + Math.random() * 14;
+    p.vx = Math.cos(angle) * force;
+    p.vy = Math.sin(angle) * force;
+  }
+  setTimeout(() => {
+    isExploded = false;
+  }, 2200);
+}
+
+let heartClicked = false;
+
+canvas.addEventListener('click', () => {
+  if (!heartClicked) {
+    heartClicked = true;
+    startOrbitLoop();
+    setInterval(spawnOrbitPhrase, 1500);
+    spawnOrbitPhrase();
+
+    // Reproducir música al primer clic en el corazón
+    const musica = document.getElementById('musicaFondo');
+    musica.volume = 1.0;
+    musica.play().catch(e => {
+      console.log('No se pudo reproducir la música automáticamente:', e);
+    });
+  }
+  explodeHeart();
+  nameEl.classList.add('visible');
+  launchImagesAndVerses();
+  clickHandled = true;
+  document.getElementById('clickHint').style.display = 'none';
+  document.querySelector('.mouse-hand').style.display = 'none';
+});
+
+/* ============================
+   INTERACCIÓN DE INICIO
+   ============================ */
+const handEl = document.querySelector('.mouse-hand');
+const hintEl = document.getElementById('clickHint');
+
+function startIntro() {
+  handEl.style.display = 'block';
+  hintEl.style.display = 'block';
+}
+
+// Mostrar el dedo y el hint al entrar, pero NO explotar automáticamente
+startIntro();
+
+/* ============================
+   FRASES QUE ORBITAN EL CORAZÓN
+   ============================ */
+const orbitPhrases = [
+  "Eres mi razón de ser",
+  "Te pienso a cada momento",
+  "Cada día te quiero más",
+  "Eres mi persona favorita",
+  "Gracias por existir mi amor",
+  "Juntos por la eternidad",
+  "Te elijo hoy y siempre",
+  "Eres mi lugar seguro",
+  "Mi corazón es tuyo",
+  "Eres lo mejor que me ha pasado"
+];
+
+const phraseContainer = document.getElementById('phrases');
+
+// Array de todos los elementos en órbita (frases, imágenes y versos)
+const orbitingElements = [];
+
+// Ángulo secuencial para que las frases aparezcan ordenadas alrededor del corazón
+let phraseAngle = 0;
+
+function spawnOrbitPhrase() {
+  const text = orbitPhrases[Math.floor(Math.random() * orbitPhrases.length)];
+  const el = document.createElement('div');
+  el.className = 'phrase';
+  el.textContent = text;
+
+  const size = 1 + Math.random() * 1.4;
+  el.style.fontSize = `${size}rem`;
+
+  const isPink = Math.random() > 0.5;
+  el.style.color = isPink ? '#ffb6e3' : '#fff';
+  el.style.textShadow = `0 0 10px ${isPink ? '#ff69b4' : '#fff'}`;
+  el.style.position = 'fixed';
+  el.style.zIndex = '8';
+  el.style.pointerEvents = 'none';
+
+  // Posición inicial en órbita alrededor del corazón (lejos del centro para no taparlo)
+  const angle = phraseAngle;
+  phraseAngle += 0.5; // avanza el ángulo para la siguiente frase
+  const radius = getOrbitRadius(250, 400);
+  const speed = (Math.random() * 0.002 + 0.0008) * (Math.random() > 0.5 ? 1 : -1);
+
+  const x = centerX + Math.cos(angle) * radius;
+  const y = centerY + Math.sin(angle) * radius;
+
+  el.style.left = `${x}px`;
+  el.style.top = `${y}px`;
+
+  phraseContainer.appendChild(el);
+
+  orbitingElements.push({
+    el,
+    angle,
+    radius,
+    speed
+  });
+
+  // Eliminar después de un tiempo
+  setTimeout(() => {
+    const idx = orbitingElements.findIndex(o => o.el === el);
+    if (idx !== -1) orbitingElements.splice(idx, 1);
+    el.remove();
+  }, 15000);
+}
+
+function startOrbitLoop() {
+  orbitingElements.forEach(item => {
+    item.angle += item.speed;
+    const x = centerX + Math.cos(item.angle) * item.radius;
+    const y = centerY + Math.sin(item.angle) * item.radius;
+    item.el.style.left = `${x}px`;
+    item.el.style.top = `${y}px`;
+  });
+  requestAnimationFrame(startOrbitLoop);
+}
+
+// Las frases y la órbita se inician tras el primer clic en el corazón
+
+/* ============================
+   CUADRITO DEL MENSAJE
+   ============================ */
+const modal = document.getElementById('messageModal');
+const closeBtn = document.getElementById('closeModal');
+
+function openMessage() {
+  modalShown = true;
+  modal.classList.remove('hidden');
+  modal.classList.add('visible');
+}
+
+closeBtn.addEventListener('click', () => {
+  modal.classList.remove('visible');
+  modal.classList.add('hidden');
+  modalShown = false;
+});
+
+modal.addEventListener('click', (e) => {
+  if (e.target === modal) {
+    modal.classList.remove('visible');
+    modal.classList.add('hidden');
+    modalShown = false;
+  }
+});
+
+/* ============================
+   BOTONES REPRODUCTOR
+   ============================ */
+document.querySelectorAll('.player-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    btn.style.transform = 'scale(0.85)';
+    setTimeout(() => { btn.style.transform = ''; }, 150);
+  });
+});
+
+/* ============================
+   IMÁGENES Y VERSOS EN ÓRBITA
+   ============================ */
+const imageFiles = ['1.jpg','2.jpg','3.jpg','4.jpg','5.jpg','6.jpg','7.jpg','8.jpg','9.jpg','10.jpg'];
+const loveVerses = [
+  "Eres el sol que ilumina mis días más oscuros.",
+  "Contigo cada instante es un poema eterno.",
+  "Tu mirada es mi refugio, tu sonrisa mi hogar.",
+  "Te amo más allá de las estrellas y el tiempo.",
+  "Eres mi milagro, mi razón, mi todo.",
+  "En tus brazos encontré la paz que buscaba.",
+  "Eres el latido de mi corazón, Jael.",
+  "Cada día contigo es el mejor día de mi vida.",
+  "No existe distancia que separe lo que sentimos.",
+  "Eres mi universo entero, mi amor infinito."
+];
+let imagesLaunched = false;
+
+function launchImagesAndVerses() {
+  if (imagesLaunched) return;
+  imagesLaunched = true;
+
+  const cx = centerX;
+  const cy = centerY;
+
+  // Imágenes que orbitan alrededor del corazón (como planetas alrededor del sol)
+  imageFiles.forEach((src, i) => {
+    const img = document.createElement('img');
+    img.src = src;
+    img.className = 'love-image';
+    img.style.width = (70 + Math.random() * 100) + 'px';
+    img.style.height = 'auto';
+    img.style.position = 'absolute';
+    img.style.zIndex = '100';
+    img.style.pointerEvents = 'none';
+    img.alt = 'Amor';
+    stage.appendChild(img);
+
+    // Posición distribuida en círculo alrededor del corazón (lejos del centro)
+    const angle = (i / imageFiles.length) * Math.PI * 2 + Math.random();
+    const radius = getOrbitRadius(280, 420);
+    const speed = (Math.random() * 0.002 + 0.0008) * (Math.random() > 0.5 ? 1 : -1);
+
+    const x = cx + Math.cos(angle) * radius;
+    const y = cy + Math.sin(angle) * radius;
+    img.style.left = `${x}px`;
+    img.style.top = `${y}px`;
+
+    img.onerror = function() {
+      img.style.display = 'none';
+      const heart = document.createElement('div');
+      heart.className = 'love-image';
+      heart.textContent = '❤️';
+      heart.style.fontSize = img.style.width;
+      heart.style.position = 'absolute';
+      heart.style.zIndex = '100';
+      heart.style.left = img.style.left;
+      heart.style.top = img.style.top;
+      heart.style.display = 'flex';
+      heart.style.alignItems = 'center';
+      heart.style.justifyContent = 'center';
+      stage.appendChild(heart);
+
+      // Reemplazar referencia en órbita por el emoji de corazón
+      const idx = orbitingElements.findIndex(o => o.el === img);
+      if (idx !== -1) {
+        orbitingElements[idx].el = heart;
+      }
+    };
+
+    orbitingElements.push({
+      el: img,
+      angle,
+      radius,
+      speed
+    });
+  });
+
+  // Versos que también orbitan alrededor del corazón
+  loveVerses.forEach((text, i) => {
+    setTimeout(() => {
+      const v = document.createElement('div');
+      v.className = 'verse';
+      v.textContent = text;
+      v.style.fontSize = (1.3 + Math.random() * 0.9) + 'rem';
+      v.style.position = 'absolute';
+      v.style.zIndex = '110';
+      v.style.pointerEvents = 'none';
+      v.style.whiteSpace = 'nowrap';
+
+      const angle = Math.random() * Math.PI * 2;
+      const radius = getOrbitRadius(320, 480);
+      const speed = (Math.random() * 0.002 + 0.0008) * (Math.random() > 0.5 ? 1 : -1);
+
+      const x = cx + Math.cos(angle) * radius;
+      const y = cy + Math.sin(angle) * radius;
+      v.style.left = `${x}px`;
+      v.style.top = `${y}px`;
+
+      stage.appendChild(v);
+
+      orbitingElements.push({
+        el: v,
+        angle,
+        radius,
+        speed
+      });
+
+      setTimeout(() => {
+        const idx = orbitingElements.findIndex(o => o.el === v);
+        if (idx !== -1) orbitingElements.splice(idx, 1);
+        v.remove();
+      }, 12000);
+    }, i * 400);
+  });
+}
+
+</script>
+</body>
+</html>
+
