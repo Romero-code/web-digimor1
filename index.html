@@ -565,9 +565,6 @@ let pulseTime = 0;
 let clickHandled = false;
 let modalShown = false;
 let heartScale = 1;
-let heartRotation = 0;
-let isDragging = false;
-let lastMouseX = 0;
 const stage = document.getElementById('stage');
 
 // Factor de escala para radios de órbita según el tamaño de pantalla
@@ -579,7 +576,7 @@ function getOrbitRadius(min, max) {
 }
 
 function updateStageTransform() {
-  stage.style.transform = `scale(${heartScale}) rotate(${heartRotation}rad)`;
+  stage.style.transform = `scale(${heartScale})`;
 }
 
 function resize() {
@@ -601,15 +598,7 @@ window.addEventListener('wheel', (e) => {
 }, { passive: false });
 
 window.addEventListener('mousedown', (e) => {
-  isDragging = true;
-  lastMouseX = e.clientX;
-});
-
-window.addEventListener('mousemove', (e) => {
-  if (!isDragging) return;
-  const dx = e.clientX - lastMouseX;
-  heartRotation += dx * 0.01;
-  lastMouseX = e.clientX;
+  isDragging = false;
 });
 
 window.addEventListener('mouseup', () => {
@@ -617,15 +606,9 @@ window.addEventListener('mouseup', () => {
 });
 
 /* Controles táctiles para celulares */
-let lastTouchX = 0;
 let lastTouchTime = 0;
 
 window.addEventListener('touchstart', (e) => {
-  const touch = e.touches[0];
-  isDragging = true;
-  lastMouseX = touch.clientX;
-  lastTouchX = touch.clientX;
-
   // Doble toque para hacer zoom en móvil
   const now = Date.now();
   if (now - lastTouchTime < 300 && Math.abs(now - lastTouchTime) > 50) {
@@ -633,19 +616,6 @@ window.addEventListener('touchstart', (e) => {
   }
   lastTouchTime = now;
 }, { passive: false });
-
-window.addEventListener('touchmove', (e) => {
-  if (!isDragging) return;
-  const touch = e.touches[0];
-  const dx = touch.clientX - lastMouseX;
-  heartRotation += dx * 0.01;
-  lastMouseX = touch.clientX;
-  e.preventDefault();
-}, { passive: false });
-
-window.addEventListener('touchend', () => {
-  isDragging = false;
-});
 
 function heartPosition(t) {
   const sinT = Math.sin(t);
